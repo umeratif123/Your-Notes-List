@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notepad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header>
+  <div class="logo">📓 Notepad</div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search notes..."/>
+  </div>
+</header>
+
+<!-- NOTES GRID -->
+<main>
+  <div class="notes-grid" id="notesGrid"></div>
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🗒️</div>
+    <p>No notes yet. Tap + to create one!</p>
+  </div>
+</main>
+
+<!-- FAB -->
+<button class="fab" id="fabBtn">＋</button>
+
+<!-- TYPE PICKER -->
+<div class="type-picker" id="typePicker">
+  <button class="type-btn" onclick="openModal('todo')">  <span>✅</span> To-do List</button>
+  <button class="type-btn" onclick="openModal('draw')">  <span>🎨</span> Drawing</button>
+  <button class="type-btn" onclick="openModal('image')"> <span>🖼️</span> Image</button>
+  <button class="type-btn" onclick="openModal('text')">  <span>📝</span> Text Note</button>
+  <button class="fab-close" onclick="togglePicker(false)">✕</button>
+</div>
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <div class="modal-header">
+      <input class="modal-title" id="modalTitle" placeholder="Title..."/>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="save-btn" onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal" id="viewModal">
+  <div class="modal-inner">
+    <div class="modal-header">
+      <div class="view-title" id="viewTitle"></div>
+      <button class="modal-close" onclick="closeView()">✕</button>
+    </div>
+    <div class="modal-body" id="viewBody"></div>
+    <div class="modal-footer">
+      <button class="delete-btn" onclick="deleteCurrentNote()">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
